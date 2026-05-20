@@ -1,0 +1,11 @@
+services:
+  forwarder:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      - MAX_BOT_TOKEN=${MAX_BOT_TOKEN}
+      - MAX_CHAT_ID=${MAX_CHAT_ID:-}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - FORWARD_SENDER_NAME=${FORWARD_SENDER_NAME:-true}
